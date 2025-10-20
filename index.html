@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO2e Emission Calculator</title>
+    <!-- Tailwind CSS for styling --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for the result animation */
+        #result-container {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        #log-status {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md mx-auto bg-white rounded-2xl shadow-lg p-8 m-4">
+        
+        <!-- Company Logo --><div class="text-center mb-6">
+            <img src="data:image/jpeg;base64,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" alt="MH AIR Logo" class="mx-auto h-20 sm:h-24 object-contain">
+        </div>
+
+        <!-- Title and Subtitle -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">CO2e Emission Calculator</h1>
+            <p class="text-gray-500 mt-2">Estimate and log the carbon footprint of your commute.</p>
+        </div>
+
+        <!-- Form Fields -->
+        <div class="space-y-6">
+            
+            <!-- Employee Name -->
+            <div>
+                <label for="employee-name" class="block text-sm font-medium text-gray-700 mb-1">Employee Name</label>
+                <input type="text" id="employee-name" name="employee-name" placeholder="e.g., Jane Doe" class="w-full px-4 py-3 bg-gray-100 border-transparent rounded-lg focus:ring-2 focus:ring-green-500 focus:bg-white focus:border-green-500 transition">
+            </div>
+
+            <!-- Transport Mode -->
+            <div>
+                <label for="transport-mode" class="block text-sm font-medium text-gray-700 mb-1">Mode of Transport</label>
+                <select id="transport-mode" name="transport-mode" class="w-full px-4 py-3 bg-gray-100 border-transparent rounded-lg focus:ring-2 focus:ring-green-500 focus:bg-white focus:border-green-500 transition">
+                    <option value="car-gasoline">Car (Gasoline)</option>
+                    <option value="car-electric">Car (Electric)</option>
+                    <option value="bus">Bus</option>
+                    <option value="train">Train / Metro</option>
+                    <option value="motorcycle">Motorcycle</option>
+                    <option value="moped-diesel">Moped (Diesel)</option>
+                    <option value="moped-electric">Moped (Electric)</option>
+                    <option value="plane">Flight (Short-haul)</option>
+                    <option value="bicycle">Bicycle</option>
+                    <option value="walking">Walking</option>
+                </select>
+            </div>
+
+            <!-- Distance and Unit -->
+            <div class="flex items-end space-x-4">
+                <div class="flex-grow">
+                    <label for="distance" class="block text-sm font-medium text-gray-700 mb-1">Distance (One-way)</label>
+                    <input type="number" id="distance" name="distance" placeholder="e.g., 25" class="w-full px-4 py-3 bg-gray-100 border-transparent rounded-lg focus:ring-2 focus:ring-green-500 focus:bg-white focus:border-green-500 transition" min="0">
+                </div>
+                <div>
+                    <select id="unit" name="unit" class="w-full px-4 py-3 bg-gray-100 border-transparent rounded-lg focus:ring-2 focus:ring-green-500 focus:bg-white focus:border-green-500 transition">
+                        <option value="km">km</option>
+                        <option value="miles">miles</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Trip Type -->
+            <div>
+                <label for="trip-type" class="block text-sm font-medium text-gray-700 mb-1">Trip Type</label>
+                <select id="trip-type" name="trip-type" class="w-full px-4 py-3 bg-gray-100 border-transparent rounded-lg focus:ring-2 focus:ring-green-500 focus:bg-white focus:border-green-500 transition">
+                    <option value="one-way">One-way</option>
+                    <option value="round-trip">Round-trip</option>
+                </select>
+            </div>
+
+            <!-- Calculate Button -->
+            <div>
+                <button id="calculate-btn" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300 transition-all duration-300 transform hover:scale-105">
+                    Calculate & Log Emissions
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Display -->
+        <div id="result-container" class="mt-8 p-6 bg-green-50 rounded-lg border border-green-200 text-center opacity-0 transform scale-95">
+            <p class="text-gray-600 text-lg">Your estimated emission is:</p>
+            <p id="result-text" class="text-4xl font-bold text-green-700 my-2">0.00 kg CO2e</p>
+        </div>
+
+        <!-- Log Status Message -->
+        <div id="log-status" class="text-center mt-4 text-sm opacity-0"></div>
+        
+        <!-- Disclaimer -->
+        <p class="text-xs text-gray-400 text-center mt-6">
+            Disclaimer: Emission factors are based on averages and are for estimation purposes only. Actual emissions may vary.
+        </p>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- IMPORTANT ---
+            // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbya-8FxmEGSdjEqJFQrh9rC9bnHQaJf4Duh88aAVFYav_moZAelNyPhylve6x-h_yi1ug/exec';
+
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultContainer = document.getElementById('result-container');
+            const resultText = document.getElementById('result-text');
+            const logStatus = document.getElementById('log-status');
+
+            const emissionFactors = {
+                'car-gasoline': 192, 
+                'car-electric': 53, 
+                'bus': 105, 
+                'train': 41, 
+                'motorcycle': 113, 
+                'moped-diesel': 55, 
+                'moped-electric': 15, 
+                'plane': 255, 
+                'bicycle': 0, 
+                'walking': 0
+            };
+
+            calculateBtn.addEventListener('click', () => {
+                const nameInput = document.getElementById('employee-name');
+                const distanceInput = document.getElementById('distance');
+                
+                // Clear previous error styles and status messages
+                nameInput.classList.remove('border-red-500', 'ring-red-500');
+                distanceInput.classList.remove('border-red-500', 'ring-red-500');
+                logStatus.classList.add('opacity-0');
+
+                // --- Validation ---
+                let isValid = true;
+                if (nameInput.value.trim() === '') {
+                    nameInput.classList.add('border-red-500', 'ring-red-500');
+                    isValid = false;
+                }
+                
+                const distance = parseFloat(distanceInput.value);
+                if (isNaN(distance) || distance <= 0) {
+                    distanceInput.classList.add('border-red-500', 'ring-red-500');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    resultContainer.classList.add('opacity-0', 'scale-95');
+                    return;
+                }
+                
+                // Get other inputs
+                const transportMode = document.getElementById('transport-mode').value;
+                const transportModeText = document.getElementById('transport-mode').options[document.getElementById('transport-mode').selectedIndex].text;
+                const unit = document.getElementById('unit').value;
+                const tripType = document.getElementById('trip-type').value;
+
+                // --- Calculation ---
+                let distanceInKm = unit === 'miles' ? distance * 1.60934 : distance;
+                if (tripType === 'round-trip') {
+                    distanceInKm *= 2;
+                }
+                const factor = emissionFactors[transportMode];
+                const totalEmissionsKg = (distanceInKm * factor) / 1000;
+                
+                resultText.textContent = `${totalEmissionsKg.toFixed(2)} kg CO2e`;
+                resultContainer.classList.remove('opacity-0', 'scale-95');
+
+                // --- Data Logging ---
+                if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('[')) { // Check for placeholder brackets
+                    logStatus.textContent = 'Data logging is not configured.';
+                    logStatus.className = 'text-center mt-4 text-sm text-yellow-600 opacity-100';
+                    return;
+                }
+                
+                logStatus.textContent = 'Logging data...';
+                logStatus.className = 'text-center mt-4 text-sm text-gray-500 opacity-100';
+
+
+                const dataToLog = {
+                    date: new Date().toISOString(),
+                    name: nameInput.value.trim(),
+                    emissions: totalEmissionsKg.toFixed(2),
+                    transport: transportModeText,
+                    distance: distance,
+                    unit: unit,
+                    tripType: tripType,
+                };
+
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Use text/plain for Apps Script
+                    body: JSON.stringify(dataToLog)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        logStatus.textContent = 'Data logged successfully!';
+                        logStatus.className = 'text-center mt-4 text-sm text-green-600 opacity-100';
+                    } else {
+                        throw new Error(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error logging data:', error);
+                    logStatus.textContent = 'Error: Could not log data.';
+                    logStatus.className = 'text-center mt-4 text-sm text-red-600 opacity-100';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
